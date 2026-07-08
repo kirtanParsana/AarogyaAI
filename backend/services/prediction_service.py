@@ -1,21 +1,9 @@
-import os
-import joblib
+from config.paths import MODEL_DIR
 import pandas as pd
-
-# =====================================================
-# Load Models
-# =====================================================
-
-BASE_DIR = os.path.dirname(os.path.dirname(__file__))
-
-diabetes_model = joblib.load(
-    os.path.join(BASE_DIR, "models", "diabetes_model.pkl")
+from backend.services.model_registry import (
+    get_diabetes_model,
+    get_heart_model,
 )
-
-heart_model = joblib.load(
-    os.path.join(BASE_DIR, "models", "heart_model.pkl")
-)
-
 
 # =====================================================
 # Risk Level Helper
@@ -44,11 +32,12 @@ def predict_diabetes(data):
 
     df = create_diabetes_features(data)
 
-    prediction = diabetes_model.predict(df)[0]
+    model = get_diabetes_model()
+
+    prediction = model.predict(df)[0]
 
     probability = (
-        diabetes_model
-        .predict_proba(df)[0][1]
+       model.predict_proba(df)[0][1]
     )
 
     return {
@@ -70,11 +59,12 @@ def predict_heart(data):
 
     df = create_heart_features(data)
 
-    prediction = heart_model.predict(df)[0]
+    model = get_heart_model()
+
+    prediction = model.predict(df)[0]
 
     probability = (
-        heart_model
-        .predict_proba(df)[0][1]
+        model.predict_proba(df)[0][1]
     )
 
     return {
