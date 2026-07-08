@@ -1,8 +1,7 @@
 # recommendation_rules.py
 
 from enum import Enum
-from recommendation_templates import *
-
+from backend.services.recommendation_templates import *
 
 class Severity(str, Enum):
     LOW = "LOW"

@@ -28,8 +28,10 @@ def diabetes_prediction(user: DiabetesInput):
 
     result = predict_diabetes(user_data)
 
-    recommendations = (
-        generate_recommendations(user_data)
+    recommendations = generate_recommendations(
+        user_data=user_data,
+        diabetes_probability=result["risk_score"],
+        heart_probability=0.0
     )
 
     return {
@@ -50,8 +52,10 @@ def heart_prediction(user: HeartInput):
 
     result = predict_heart(user_data)
 
-    recommendations = (
-        generate_recommendations(user_data)
+    recommendations = generate_recommendations(
+        user_data=user_data,
+        diabetes_probability=0.0,
+        heart_probability=result["risk_score"]
     )
 
     return {

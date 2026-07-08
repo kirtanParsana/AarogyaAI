@@ -1,20 +1,47 @@
-def generate_recommendations(data):
+from backend.services.recommendation_rules import (
+    bmi_recommendations,
+    sleep_recommendations,
+    glucose_recommendations,
+    diabetes_risk_recommendations,
+    heart_risk_recommendations,
+)
 
+
+def generate_recommendations(
+    user_data,
+    diabetes_probability,
+    heart_probability,
+):
     recommendations = []
 
-    if data.get("bmi", 0) > 30:
-        recommendations.append(
-            "Reduce calorie intake and exercise regularly."
+    recommendations.extend(
+        bmi_recommendations(
+            user_data["bmi"]
         )
+    )
 
-    if data.get("bloodpressure", 0) > 140:
-        recommendations.append(
-            "Monitor blood pressure and reduce salt intake."
+    recommendations.extend(
+        sleep_recommendations(
+            user_data["sleep_hours"]
         )
+    )
 
-    if data.get("glucose", 0) > 140:
-        recommendations.append(
-            "Reduce sugar consumption and consult a physician."
+    recommendations.extend(
+        glucose_recommendations(
+            user_data["glucose"]
         )
+    )
+
+    recommendations.extend(
+        diabetes_risk_recommendations(
+            diabetes_probability
+        )
+    )
+
+    recommendations.extend(
+        heart_risk_recommendations(
+            heart_probability
+        )
+    )
 
     return recommendations
