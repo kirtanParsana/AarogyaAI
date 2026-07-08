@@ -82,3 +82,6 @@ streamlit_*.txt
 artifacts/figures/
 artifacts/explainability/
 artifacts/metrics/
+
+.env
+!.env.example
