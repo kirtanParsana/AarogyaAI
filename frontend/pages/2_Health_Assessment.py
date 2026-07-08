@@ -120,7 +120,7 @@ section_heading(
 submit_col1, submit_col2, submit_col3 = st.columns([1, 2, 1])
 with submit_col2:
     submitted = st.button(
-        "Analyze My Health", type="primary", use_container_width=True
+        "Analyze My Health", type="primary", width="stretch"
     )
 
 if submitted:

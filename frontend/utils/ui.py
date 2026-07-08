@@ -61,7 +61,7 @@ def render_sidebar(active: str) -> None:
         if LOGO_PATH.exists():
             _, center, _ = st.columns([1, 1.15, 1])
             with center:
-                st.image(str(LOGO_PATH), use_container_width=True)
+                st.image(str(LOGO_PATH), width="stretch")
         st.markdown(
             '<div class="brand-lockup"><strong>AarogyaAI</strong>'
             "<span>Preventive intelligence</span></div>",
@@ -77,7 +77,7 @@ def render_sidebar(active: str) -> None:
             if st.button(
                 f"{icon}  {label}",
                 key=f"nav_{label}",
-                use_container_width=True,
+                width="stretch",
                 type="primary" if label == active else "secondary",
             ):
                 st.switch_page(path)
@@ -184,7 +184,7 @@ def render_home() -> None:
     # Center the CTA buttons
     cta_col1, cta_col2, cta_col3 = st.columns([1, 2, 1])
     with cta_col2:
-        if st.button("Start Health Assessment", type="primary", use_container_width=True):
+        if st.button("Start Health Assessment", type="primary", width="stretch"):
             st.switch_page("pages/2_Health_Assessment.py")
 
     section_heading(
@@ -225,7 +225,7 @@ def render_home() -> None:
     # Center the final CTA
     final_cta1, final_cta2, final_cta3 = st.columns([1, 2, 1])
     with final_cta2:
-        if st.button("Begin Your Health Assessment", type="primary", use_container_width=True):
+        if st.button("Begin Your Health Assessment", type="primary", width="stretch"):
             st.switch_page("pages/2_Health_Assessment.py")
 
     st.markdown(

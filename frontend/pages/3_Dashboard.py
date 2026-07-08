@@ -90,13 +90,13 @@ gauge_1, gauge_2 = st.columns(2, gap="large")
 with gauge_1:
     st.plotly_chart(
         gauge(result["diabetes_risk"], "Diabetes Risk"),
-        use_container_width=True,
+        width="stretch",
         config={"displayModeBar": False},
     )
 with gauge_2:
     st.plotly_chart(
         gauge(result["heart_risk"], "Heart Disease Risk"),
-        use_container_width=True,
+        width="stretch",
         config={"displayModeBar": False},
     )
 
@@ -153,7 +153,7 @@ with action_1:
         file_name="AarogyaAI_Health_Report.pdf",
         mime="application/pdf",
         type="primary",
-        use_container_width=True,
+        width="stretch",
     )
 with action_2:
     glass_card(
@@ -161,7 +161,7 @@ with action_2:
         "Review all recommendations by nutrition, movement, sleep, and lifestyle.",
         icon="AI",
     )
-    if st.button("View Personalized Recommendations", use_container_width=True):
+    if st.button("View Personalized Recommendations", width="stretch"):
         st.switch_page("pages/4_Recommendations.py")
 
 st.markdown(
