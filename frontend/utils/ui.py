@@ -2,7 +2,6 @@ from html import escape
 from pathlib import Path
 
 import streamlit as st
-import streamlit.components.v1 as components
 
 
 FRONTEND_DIR = Path(__file__).resolve().parents[1]
@@ -26,34 +25,6 @@ def configure_page(title: str) -> None:
         initial_sidebar_state="expanded",
     )
     load_global_css()
-    _enable_parallax()
-
-
-def _enable_parallax() -> None:
-    components.html(
-        """
-        <script>
-        (() => {
-          const parentWindow = window.parent;
-          const root = parentWindow.document.documentElement;
-          if (parentWindow.__aarogyaParallaxReady) return;
-          parentWindow.__aarogyaParallaxReady = true;
-          parentWindow.addEventListener("mousemove", (event) => {
-            const x = event.clientX / parentWindow.innerWidth - 0.5;
-            const y = event.clientY / parentWindow.innerHeight - 0.5;
-            root.style.setProperty("--px", `${x * 12}px`);
-            root.style.setProperty("--py", `${y * 8}px`);
-            root.style.setProperty("--ox", `${x * -22}px`);
-            root.style.setProperty("--oy", `${y * -16}px`);
-            root.style.setProperty("--tx", `${x * 18}px`);
-            root.style.setProperty("--ty", `${y * 12}px`);
-          }, { passive: true });
-        })();
-        </script>
-        """,
-        height=0,
-        width=0,
-    )
 
 
 def render_sidebar(active: str) -> None:
