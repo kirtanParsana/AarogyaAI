@@ -321,3 +321,42 @@ input { color: var(--text) !important; }
   .bmi-strip { align-items: flex-start; flex-wrap: wrap; }
   .bmi-strip small { width: 100%; margin-left: 0; }
 }
+
+
+/* ---------- INPUT TEXT ---------- */
+
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea,
+.stSelectbox select,
+.stDateInput input,
+.stTimeInput input,
+.stMultiSelect div,
+.stSlider,
+textarea,
+input {
+    color: #111827 !important;
+    background: #FFFFFF !important;
+}
+
+/* Placeholder */
+.stTextInput input::placeholder,
+textarea::placeholder {
+    color: #6B7280 !important;
+}
+
+div[data-baseweb="select"] * {
+    color: #111827 !important;
+}
+
+.stNumberInput input {
+    color: #111827 !important;
+    background: white !important;
+}
+
+label,
+.stMarkdown,
+.stCaption,
+.st-emotion-cache-16idsys {
+    color: var(--text-primary) !important;
+}

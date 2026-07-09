@@ -22,7 +22,7 @@ def generate_recommendations(
 
     recommendations.extend(
         sleep_recommendations(
-            user_data["sleep_hours"]
+            user_data["sleep"]
         )
     )
 
